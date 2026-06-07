@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="assets/css/styles.css">
+
+    <!-- =====BOX ICONS===== -->
+        <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/fork-awesome@1.2.0/css/fork-awesome.min.css"
+        integrity="sha256-XoaMnoYC5TH6/+ihMEnospgm0J1PM/nioxbOUdnM8HY=" crossorigin="anonymous">
+    <script src="https://kit.fontawesome.com/53b7e30aaa.js" crossorigin="anonymous"></script>
+
+    <title>Ameda Rohith - Portfolio</title>
+    
+    <style>
+        .skill-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background-color: #fff;
+            color: var(--second-color);
+            padding: 0.6rem 1rem;
+            font-size: var(--smaller-font-size);
+            font-weight: var(--font-semi);
+            border-radius: 0.5rem;
+            box-shadow: 0px 4px 15px rgba(14, 36, 49, 0.08);
+            transition: 0.3s;
+        }
+        .skill-badge:hover {
+            transform: translateY(-3px);
+            box-shadow: 0px 8px 20px rgba(14, 36, 49, 0.15);
+            background-color: var(--first-color);
+            color: #fff;
+        }
+        .skill-badge i {
+            font-size: 1.2rem;
+            color: var(--first-color);
+        }
+        .skill-badge:hover i {
+            color: #fff;
+        }
+        
+        .skills-core-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+        @media screen and (max-width: 575px) {
+            .skills-core-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .achievement__grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.5rem;
+            padding-top: 2rem;
+        }
+        .ach__card {
+            background-color: #fff;
+            padding: 2rem 1.5rem;
+            border-radius: 0.5rem;
+            box-shadow: 0px 4px 25px rgba(14, 36, 49, 0.08);
+            text-align: center;
+            transition: 0.3s;
+            border: 1px solid rgba(14, 36, 49, 0.03);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        .ach__card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0px 10px 30px rgba(14, 36, 49, 0.15);
+            border-color: var(--first-color);
+        }
+        .ach__icon-wrapper {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background-color: rgba(64, 112, 244, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.25rem;
+            transition: 0.3s;
+        }
+        .ach__card:hover .ach__icon-wrapper {
+            background-color: var(--first-color);
+        }
+        .ach__icon {
+            font-size: 1.8rem;
+            color: var(--first-color);
+            transition: 0.3s;
+        }
+        .ach__card:hover .ach__icon {
+            color: #fff;
+        }
+        .ach__title {
+            font-size: 1.1rem;
+            font-weight: var(--font-semi);
+            color: var(--second-color);
+            margin-bottom: 0.5rem;
+        }
+        .ach__desc {
+            font-size: var(--smaller-font-size);
+            color: hsl(var(--hue-color), 16%, 45%);
+            line-height: 1.4;
+        }
+        .ach__card--clickable {
+            text-decoration: none;
+            color: inherit;
+            cursor: pointer;
+            position: relative;
+            gap: 0.75rem;
+        }
+        .ach__proof-link {
+            display: flex;
+            align-items: center;
+            gap: 0.35rem;
+            font-size: var(--smaller-font-size);
+            color: var(--first-color);
+            margin-top: 0.75rem;
+            opacity: 0;
+            transform: translateY(5px);
+            transition: all 0.3s ease;
+            font-weight: var(--font-semi);
+        }
+        .ach__proof-link i {
+            font-size: 0.95rem;
+        }
+        .ach__card--clickable:hover .ach__proof-link {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+
+<body>
+    <!--===== HEADER =====-->
+    <header class="l-header">
+        <nav class="nav bd-grid">
+            <div>
+                <a href="#" class="nav__logo">Ameda Rohith</a>
+            </div>
+
+            <div class="nav__menu" id="nav-menu">
+                <ul class="nav__list">
+                    <li class="nav__item"><a href="#home" class="nav__link active-link">Home</a></li>
+                    <li class="nav__item"><a href="#about" class="nav__link">About</a></li>
+                    <li class="nav__item"><a href="#education" class="nav__link">Education</a></li>
+                    <li class="nav__item"><a href="#skills" class="nav__link">Skills</a></li>
+                    <li class="nav__item"><a href="#project" class="nav__link">Projects</a></li>
+                    <li class="nav__item"><a href="#achievement" class="nav__link">Achievements</a></li>
+                    <li class="nav__item"><a href="#certificate" class="nav__link">Certifications</a></li>
+                    <li class="nav__item"><a href="#contact" class="nav__link">Contact</a></li>
+                </ul>
+            </div>
+
+            <div class="nav__toggle" id="nav-toggle">
+                <i class='bx bx-menu'></i>
+            </div>
+        </nav>
+    </header>
+
+    <main class="l-main">
+        <!--===== HOME =====-->
+        <section class="home bd-grid" id="home" style="justify-content: center; align-items: center; min-height: 80vh;">
+            <div class="home__data" style="max-width: 800px; margin: 0 auto; text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center; z-index: 10; position: relative; width: 100%;">
+                <h1 class="home__title" style="margin-bottom: var(--mb-2);">Hi, I'm <span class="home__title-color">Ameda Rohith</span></h1>
+                <p class="home__subtitle" style="font-size: var(--h2-font-size); font-weight: var(--font-semi); margin-bottom: var(--mb-4); color: var(--second-color); text-align: center;">
+                    AI & Machine Learning Engineer | Full-Stack Developer | Problem Solver
+                </p>
+                <p style="margin: 0 auto var(--mb-4); font-size: var(--normal-font-size); max-width: 640px; color: hsl(var(--hue-color), 16%, 45%); line-height: 1.5; text-align: center;">
+                    Building intelligent applications with AI, Machine Learning, Deep Learning, and Full-Stack Development.
+                </p>
+
+                <div style="display: flex; align-items: center; justify-content: center; gap: 1.5rem; flex-wrap: wrap; width: 100%;">
+                    <a href="#contact" class="button">Contact Me</a>
+                    
+                    <div class="home__social" style="padding: 0; margin: 0; display: flex; flex-direction: row; align-items: center; gap: 1.25rem;">
+                        <a href="https://www.linkedin.com/in/amedarohith/" target="_blank" class="home__social-icon" style="margin: 0;"><i class='bx bxl-linkedin'></i></a>
+                        <a href="https://github.com/ameda-rohith" target="_blank" class="home__social-icon" style="margin: 0;"><i class='bx bxl-github'></i></a>
+                        <a href="https://leetcode.com/u/ameda_rohith/" target="_blank" class="home__social-icon" style="margin: 0;"><i class="fa-brands fa-leetcode"></i></a>
+                        <a href="https://www.credly.com/users/ameda-rohith.10b44192/edit#credly" target="_blank" class="home__social-icon" style="margin: 0;"><i class='bx bx-award'></i></a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!--===== ABOUT =====-->
+        <section class="about section" id="about">
+            <h2 class="section-title">About Me</h2>
+
+            <div class="about__container bd-grid">
+                <div class="about__img">
+                    <img src="assets/img/profile_ameda.jpeg" alt="Ameda Rohith">
+                </div>
+
+                <div>
+                    <h2 class="about__subtitle">I'm Rohith, </h2>
+                    <p class="about__text" style="line-height: 1.6; text-align: justify;">
+                        I am an AIML undergraduate at SR University with strong foundations in Python, Data Structures, SQL, Machine Learning, Deep Learning, and Full-Stack Development. I enjoy building scalable AI-driven and web-based applications that solve real-world problems. My interests include Artificial Intelligence, Generative AI, Explainable AI, Cloud Computing, and Software Engineering.
+                    </p>
+                    <br>
+
+                    <a href="./Resume.pdf" target="_blank" rel="noopener" class="button">
+                        View Resume
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!--===== EDUCATION =====-->
+        <section class="education section" id="education">
+            <h2 class="section-title">Education</h2>
+
+            <div class="about__container bd-grid">
+                <div class="about__img" style="display: flex; justify-content: center; align-items: center;">
+                    <i class='bx bx-book-reader' style="font-size: 8rem; color: var(--first-color);"></i>
+                </div>
+
+                <div>
+                    <h2 class="about__subtitle">SR University, Warangal</h2>
+                    <h3 style="font-size: 1.15rem; font-weight: var(--font-semi); color: var(--first-color); margin-bottom: 0.5rem;">
+                        B.Tech in Computer Science (Artificial Intelligence and Machine Learning)
+                    </h3>
+                    <p style="font-weight: var(--font-semi); margin-bottom: 0.5rem; font-size: 1rem;">2023 – 2027</p>
+                    <p style="margin-bottom: 0.75rem; font-size: 1rem;"><strong>CGPA:</strong> 9.446 / 10</p>
+                    <p class="about__text" style="line-height: 1.6;">
+                        Ranked among the Top 5% students in the AIML program through consistent academic performance.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!--===== SKILLS =====-->
+        <section class="skills section" id="skills">
+            <h2 class="section-title">Skills</h2>
+
+            <div class="skills__container bd-grid">
+                <h2 class="skills__subtitle" style="grid-column: 1 / -1; text-align: center; margin-bottom: 1rem;">Technical Skills</h2>
+                <p class="skills__text" style="grid-column: 1 / -1; text-align: center; color: hsl(var(--hue-color), 16%, 45%); margin-bottom: var(--mb-4);">My technical expertise and core engineering competencies:</p>
+
+                <!-- LEFT COLUMN -->
+                <div class="skills__column">
+                    <div style="margin-bottom: var(--mb-4);">
+                        <h3 style="font-size: 1rem; color: var(--first-color); margin-bottom: 0.5rem; font-weight: var(--font-semi);">Programming & Databases</h3>
+                        <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+                            <span class="skill-badge"><i class='bx bxl-python'></i> Python</span>
+                            <span class="skill-badge"><i class='bx bxl-java'></i> Java</span>
+                            <span class="skill-badge"><i class='bx bx-data'></i> SQL</span>
+                            <span class="skill-badge"><i class='bx bx-code'></i> C</span>
+                            <span class="skill-badge"><i class='bx bxl-postgresql'></i> PostgreSQL</span>
+                            <span class="skill-badge"><i class='bx bxs-data'></i> MongoDB</span>
+                        </div>
+                    </div>
+
+                    <div style="margin-bottom: var(--mb-4);">
+                        <h3 style="font-size: 1rem; color: var(--first-color); margin-bottom: 0.5rem; font-weight: var(--font-semi);">Machine Learning & AI</h3>
+                        <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+                            <span class="skill-badge"><i class='bx bx-brain'></i> Machine Learning</span>
+                            <span class="skill-badge"><i class='bx bx-analyse'></i> Deep Learning</span>
+                            <span class="skill-badge"><i class='bx bx-network-chart'></i> LSTM / GRU / CNN-LSTM</span>
+                            <span class="skill-badge"><i class='bx bx-show'></i> Explainable AI (SHAP, LIME)</span>
+                        </div>
+                    </div>
+
+                    
+                </div>
+
+                <!-- RIGHT COLUMN -->
+                <div class="skills__column">
+                    <div style="margin-bottom: var(--mb-4);">
+                        <h3 style="font-size: 1rem; color: var(--first-color); margin-bottom: 0.5rem; font-weight: var(--font-semi);">Web & Frameworks</h3>
+                        <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+                            <span class="skill-badge"><i class='bx bxl-html5'></i> HTML</span>
+                            <span class="skill-badge"><i class='bx bxl-css3'></i> CSS</span>
+                            <span class="skill-badge"><i class='bx bxl-javascript'></i> JavaScript</span>
+                            <span class="skill-badge"><i class='bx bxl-flask'></i> Flask</span>
+                            <span class="skill-badge"><i class='bx bx-link-alt'></i> Rest APIs</span>
+
+                        </div>
+                    </div>
+
+                    <div style="margin-bottom: var(--mb-4);">
+                        <h3 style="font-size: 1rem; color: var(--first-color); margin-bottom: 0.5rem; font-weight: var(--font-semi);">Libraries, Tools & Core CS</h3>
+                        <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 0.75rem;">
+                            <span class="skill-badge"><i class='bx bx-package'></i> NumPy / Pandas / Scikit-Learn</span>
+                            <span class="skill-badge"><i class='bx bxl-git'></i> Git & GitHub</span>
+                        </div>
+                        <div class="skills-core-grid">
+                            <span class="skill-badge"><i class='bx bx-code-block'></i> Data Structures & Algorithms</span>
+                            <span class="skill-badge"><i class='bx bx-network-chart'></i> OS / Computer Networks</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!--===== PROJECTS =====-->
+        <section class="project section" id="project">
+            <h2 class="section-title">Projects</h2>
+
+            <!-- Project 1: AI Code Debugger -->
+            <div class="project__container bd-grid">
+                <div>
+                    <h2 class="project__subtitle">1. AI Code Debugger</h2>
+                    <h3 style="font-size: 0.95rem; font-weight: var(--font-semi); color: var(--first-color); margin-bottom: 0.5rem;">
+                        Python | Flask | OpenRouter API | LLMs
+                    </h3>
+                    <p class="project__text" style="line-height: 1.6; text-align: justify; margin-bottom: 1rem;">
+                        Built an AI-powered debugging assistant that analyzes source code and detects syntax, logical, and runtime issues. Automated code reviews by generating feedback, optimization suggestions, bug fixes, and quality scores. Deployed a Flask-based application leveraging LLM APIs for real-time code analysis.
+                    </p>
+                </div>
+
+                <div class="project__action">
+                    <a href="https://github.com/ameda-rohith/AI-Code-Debugger" target="_blank" rel="noopener noreferrer" class="github-button">
+                        <i class='bx bxl-github'></i>
+                        <span>View Source Code</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Project 2: Flood Guard -->
+            <div class="project__container bd-grid" style="margin-top: 4rem;">
+                <div class="project__action">
+                    <a href="https://github.com/ameda-rohith/Flood-Guard" target="_blank" rel="noopener noreferrer" class="github-button">
+                        <i class='bx bxl-github'></i>
+                        <span>View Source Code</span>
+                    </a>
+                </div>
+                <div>
+                    <h2 class="project__subtitle">2. Flood Guard</h2>
+                    <h3 style="font-size: 0.95rem; font-weight: var(--font-semi); color: var(--first-color); margin-bottom: 0.5rem;">
+                        HTML | CSS | JavaScript
+                    </h3>
+                    <p class="project__text" style="line-height: 1.6; text-align: justify; margin-bottom: 1rem;">
+                        Designed a flood-risk monitoring platform supporting multiple stakeholder roles and disaster management modules. Implemented emergency coordination, alert management, evacuation tracking, and reporting features. Architected a scalable framework integrating real-time monitoring, predictive analytics, and automated alerts.
+                    </p>
+                    <p style="font-weight: var(--font-semi); font-size: 0.95rem; color: var(--first-color); display: flex; align-items: center; gap: 0.5rem;">
+                        <i class='bx bxs-trophy' style="font-size: 1.25rem;"></i>
+                        Runner-Up at UDBHAVA X'26 Hackathon
+                    </p>
+                </div>
+            </div>
+
+            <!-- Project 3: Air Pollution Forecasting -->
+            <div class="project__container bd-grid" style="margin-top: 4rem;">
+                <div>
+                    <h2 class="project__subtitle">3. Air Pollution Forecasting</h2>
+                    <h3 style="font-size: 0.95rem; font-weight: var(--font-semi); color: var(--first-color); margin-bottom: 0.5rem;">
+                        Python | Deep Learning | SHAP | LIME
+                    </h3>
+                    <p class="project__text" style="line-height: 1.6; text-align: justify; margin-bottom: 1rem;">
+                        Developed deep learning models to predict PM2.5 levels using meteorological and pollution data. Achieved R² scores up to 0.92 with LSTM outperforming GRU and CNN-LSTM models. Integrated Explainable AI techniques to improve transparency and identify key environmental factors influencing predictions.
+                    </p>
+                </div>
+
+                <div class="project__action">
+                    <a href="https://github.com/ameda-rohith/Air-Pollution-Forecasting" target="_blank" rel="noopener noreferrer" class="github-button">
+                        <i class='bx bxl-github'></i>
+                        <span>View Source Code</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!--===== ACHIEVEMENTS =====-->
+        <section class="achievement section" id="achievement">
+            <h2 class="section-title">Achievements</h2>
+
+            <div class="achievement__grid bd-grid">
+                <!-- Achievement 1 -->
+                <a href="https://www.linkedin.com/posts/amedarohith_udbhavax26-codingclubsru-sruniversity-ugcPost-7454770655201239040-JfJw/?utm_source=share&utm_medium=member_desktop&rcm=ACoAAEzpWbEBf6Krg2vyUgXkNV6K-OGq0ROQXDU" target="_blank" rel="noopener noreferrer" class="ach__card ach__card--clickable">
+                    <div class="ach__icon-wrapper">
+                        <i class='bx bxs-trophy ach__icon'></i>
+                    </div>
+                    <h3 class="ach__title">Hackathon Runner-Up</h3>
+                    <p class="ach__desc">Runner-Up at UDBHAVA X'26 Hackathon with Flood Guard project.</p>
+                    <div class="ach__proof-link">
+                        <i class='bx bx-link-external'></i>
+                        <span>View Proof</span>
+                    </div>
+                </a>
+
+                <!-- Achievement 2 -->
+                <div class="ach__card">
+                    <div class="ach__icon-wrapper">
+                        <i class='bx bx-code-alt ach__icon'></i>
+                    </div>
+                    <h3 class="ach__title">200+ DSA Solved</h3>
+                    <p class="ach__desc">Solved 200+ Data Structures and Algorithms problems across LeetCode and HackerRank.</p>
+                </div>
+
+                <!-- Achievement 3 -->
+                <div class="ach__card">
+                    <div class="ach__icon-wrapper">
+                        <i class='bx bxs-graduation ach__icon'></i>
+                    </div>
+                    <h3 class="ach__title">Top 5% Student</h3>
+                    <p class="ach__desc">Ranked among the Top 5% students in the AIML program through consistent academic performance.</p>
+                </div>
+
+                <!-- Achievement 4 -->
+                <div class="ach__card">
+                    <div class="ach__icon-wrapper">
+                        <i class='bx bx-brain ach__icon'></i>
+                    </div>
+                    <h3 class="ach__title">Reasoning Performer</h3>
+                    <p class="ach__desc">Recognized as a top performer in Quantitative Aptitude and Logical Reasoning.</p>
+                </div>
+            </div>
+        </section>
+
+        <!--===== CERTIFICATIONS =====-->
+        <section class="certificate section" id="certificate">
+            <h2 class="section-title">Certifications</h2>
+
+            <div class="cert__grid bd-grid">
+                <!-- Cert 1: AWS Machine Learning Engineer – Associate -->
+                <div class="cert__card">
+                    <div class="cert__card-content">
+                        <div class="ach__icon-wrapper" style="background-color: rgba(255, 153, 0, 0.1);">
+                            <i class='bx bxl-aws ach__icon' style="color: #FF9900; font-size: 2.2rem;"></i>
+                        </div>
+                        <h3 class="ach__title" style="font-size: 1rem;">AWS Machine Learning</h3>
+                        <p class="ach__desc">Certified Machine Learning Engineer – Associate</p>
+                    </div>
+                    <a href="https://www.credly.com/badges/f8a3dc69-bb00-4ebd-9b44-11f52d2dd9c6/public_url" target="_blank" rel="noopener noreferrer" class="cert__verify-button">
+                        <i class='bx bx-link-external'></i>
+                        <span>Verify Credential</span>
+                    </a>
+                </div>
+
+                <!-- Cert 2: Azure AI Engineer Associate -->
+                <div class="cert__card">
+                    <div class="cert__card-content">
+                        <div class="ach__icon-wrapper" style="background-color: rgba(0, 164, 239, 0.1);">
+                            <i class='bx bxl-microsoft ach__icon' style="color: #00A4EF; font-size: 2rem;"></i>
+                        </div>
+                        <h3 class="ach__title" style="font-size: 1rem;">Azure AI Engineer</h3>
+                        <p class="ach__desc">Microsoft Certified: Azure AI Engineer Associate</p>
+                    </div>
+                    <a href="https://learn.microsoft.com/en-us/users/55059420/credentials/87df11f312a27d0b" target="_blank" rel="noopener noreferrer" class="cert__verify-button">
+                        <i class='bx bx-link-external'></i>
+                        <span>Verify Credential</span>
+                    </a>
+                </div>
+
+                <!-- Cert 3: AWS Cloud Practitioner -->
+                <div class="cert__card">
+                    <div class="cert__card-content">
+                        <div class="ach__icon-wrapper" style="background-color: rgba(255, 153, 0, 0.1);">
+                            <i class='bx bxl-aws ach__icon' style="color: #FF9900; font-size: 2.2rem;"></i>
+                        </div>
+                        <h3 class="ach__title" style="font-size: 1rem;">AWS Cloud Practitioner</h3>
+                        <p class="ach__desc">AWS Certified Cloud Practitioner</p>
+                    </div>
+                    <a href="https://www.credly.com/badges/4b507495-7268-43cd-a93a-7b47e629315d/public_url" target="_blank" rel="noopener noreferrer" class="cert__verify-button">
+                        <i class='bx bx-link-external'></i>
+                        <span>Verify Credential</span>
+                    </a>
+                </div>
+
+                <!-- Cert 4: Azure AI Fundamentals -->
+                <div class="cert__card">
+                    <div class="cert__card-content">
+                        <div class="ach__icon-wrapper" style="background-color: rgba(0, 164, 239, 0.1);">
+                            <i class='bx bxl-microsoft ach__icon' style="color: #00A4EF; font-size: 2rem;"></i>
+                        </div>
+                        <h3 class="ach__title" style="font-size: 1rem;">Azure AI Fundamentals</h3>
+                        <p class="ach__desc">Microsoft Certified: Azure AI Fundamentals</p>
+                    </div>
+                    <a href="https://www.credly.com/badges/4ba92541-593a-4985-bdf7-ce2bd7716028/public_url" target="_blank" rel="noopener noreferrer" class="cert__verify-button">
+                        <i class='bx bx-link-external'></i>
+                        <span>Verify Credential</span>
+                    </a>
+                </div>
+
+                <!-- Cert 5: NVIDIA Fundamentals of Deep Learning -->
+                <div class="cert__card">
+                    <div class="cert__card-content">
+                        <div class="ach__icon-wrapper" style="background-color: rgba(118, 185, 0, 0.1);">
+                            <i class='bx bx-chip ach__icon' style="color: #76B900; font-size: 2.2rem;"></i>
+                        </div>
+                        <h3 class="ach__title" style="font-size: 1rem;">NVIDIA Deep Learning</h3>
+                        <p class="ach__desc">Fundamentals of Deep Learning Certification</p>
+                    </div>
+                    <a href="https://learn.nvidia.com/certificates?id=2eKkcG0YTH-Q7k95bQ_hAw" target="_blank" rel="noopener noreferrer" class="cert__verify-button">
+                        <i class='bx bx-link-external'></i>
+                        <span>Verify Credential</span>
+                    </a>
+                </div>
+
+                <!-- Cert 6: Google Cloud Data Analytics Certificate -->
+                <div class="cert__card">
+                    <div class="cert__card-content">
+                        <div class="ach__icon-wrapper" style="background-color: rgba(234, 67, 53, 0.1);">
+                            <i class='bx bxl-google ach__icon' style="color: #EA4335; font-size: 2.2rem;"></i>
+                        </div>
+                        <h3 class="ach__title" style="font-size: 1rem;">Google Cloud Analytics</h3>
+                        <p class="ach__desc">Google Cloud Data Analytics Professional Certificate</p>
+                    </div>
+                    <a href="https://www.credly.com/badges/3f64dfab-c16d-45aa-a9a1-4c96f23e94be/public_url" target="_blank" rel="noopener noreferrer" class="cert__verify-button">
+                        <i class='bx bx-link-external'></i>
+                        <span>Verify Credential</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!--===== CONTACT =====-->
+        <section class="contact section" id="contact">
+            <h2 class="section-title">Contact</h2>
+
+            <div class="contact__container bd-grid" style="text-align: center; justify-items: center; max-width: 600px; margin: 0 auto;">
+                <h2 class="contact__subtitle" style="font-size: var(--h2-font-size); font-weight: var(--font-semi); margin-bottom: var(--mb-2); color: var(--first-color);">
+                    Let's Build Something Amazing Together
+                </h2>
+                <p style="margin-bottom: var(--mb-4); color: hsl(var(--hue-color), 16%, 45%); line-height: 1.6;">
+                    I'm always interested in discussing AI, Machine Learning, Software Development, innovative projects, internships, and collaboration opportunities.
+                </p>
+
+                <div style="display: flex; flex-direction: column; gap: 1rem; margin-bottom: var(--mb-5); width: 100%; text-align: left;">
+                    <div style="display: flex; align-items: center; gap: 1rem; padding: 1rem; border-radius: 0.5rem; box-shadow: 0px 4px 15px rgba(14, 36, 49, 0.05); background: #fff; border: 1px solid rgba(14, 36, 49, 0.03);">
+                        <i class='bx bx-envelope' style="font-size: 1.5rem; color: var(--first-color);"></i>
+                        <div>
+                            <span style="display: block; font-size: 0.8rem; color: gray;">Email</span>
+                            <a href="mailto:amedarohith03@gmail.com" style="font-weight: var(--font-semi); color: var(--second-color);">amedarohith03@gmail.com</a>
+                        </div>
+                    </div>
+
+                    <div style="display: flex; align-items: center; gap: 1rem; padding: 1rem; border-radius: 0.5rem; box-shadow: 0px 4px 15px rgba(14, 36, 49, 0.05); background: #fff; border: 1px solid rgba(14, 36, 49, 0.03);">
+                        <i class='bx bx-phone' style="font-size: 1.5rem; color: var(--first-color);"></i>
+                        <div>
+                            <span style="display: block; font-size: 0.8rem; color: gray;">Phone</span>
+                            <a href="tel:+916309125092" style="font-weight: var(--font-semi); color: var(--second-color);">+91 6309125092</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="display: flex; gap: 1.5rem; margin-bottom: var(--mb-5); justify-content: center; align-items: center; flex-wrap: wrap;">
+                    <a href="https://www.linkedin.com/in/amedarohith/" class="home__social-icon" target="_blank" style="font-size: 2rem; margin-bottom: 0; margin-right: 0;"><i class='bx bxl-linkedin'></i></a>
+                    <a href="https://github.com/ameda-rohith" class="home__social-icon" target="_blank" style="font-size: 2rem; margin-bottom: 0; margin-right: 0;"><i class='bx bxl-github'></i></a>
+                    <a href="https://leetcode.com/u/ameda_rohith/" class="home__social-icon" target="_blank" style="font-size: 2rem; margin-bottom: 0; margin-right: 0;"><i class="fa-brands fa-leetcode"></i></a>
+                    <a href="https://www.credly.com/users/ameda-rohith.10b44192/edit#credly" class="home__social-icon" target="_blank" style="font-size: 2rem; margin-bottom: 0; margin-right: 0;"><i class='bx bx-award'></i></a>
+                </div>
+
+                <a href="./Resume.pdf" download="Ameda_Rohith_Resume.pdf" class="button" style="display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.8rem 2.5rem;">
+                    <i class='bx bx-download' style="font-size: 1.2rem;"></i> Download Resume
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <!--===== FOOTER =====-->
+    <footer class="footer">
+        <p class="footer__title">Ameda Rohith</p>
+        <div class="footer__social" style="margin-bottom: var(--mb-4);">
+            <a href="https://www.linkedin.com/in/amedarohith/" target="_blank" class="footer__icon"><i class='bx bxl-linkedin'></i></a>
+            <a href="https://github.com/ameda-rohith" target="_blank" class="footer__icon"><i class='bx bxl-github'></i></a>
+            <a href="https://leetcode.com/u/ameda_rohith/" target="_blank" class="footer__icon"><i class="fa-brands fa-leetcode"></i></a>
+        </div>
+        <p class="footer__copy">&#169; Ameda Rohith. All rights reserved</p>
+    </footer>
+
+    <!--===== SCROLL REVEAL =====-->
+    <script src="https://unpkg.com/scrollreveal"></script>
+
+    <!--===== MAIN JS =====-->
+    <script src="assets/js/main.js"></script>
+</body>
+
+</html>
